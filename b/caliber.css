@@ -1,0 +1,176 @@
+:root {
+  --bg-base: #07090d !important;
+  --bg-1: #0b0f15 !important;
+  --bg-2: #111720 !important;
+  --bg-3: #171e28 !important;
+  --border: rgba(173, 198, 221, 0.10) !important;
+  --border-2: rgba(173, 198, 221, 0.16) !important;
+  --border-3: rgba(173, 198, 221, 0.22) !important;
+  --border-4: rgba(173, 198, 221, 0.30) !important;
+  --text: #edf5ff !important;
+  --text-muted: #8e9aa8 !important;
+  --bright-text: #ffffff !important;
+  --accent: #79d8ff !important;
+  --accent-rgb: 121, 216, 255 !important;
+  --radius-sm: 8px !important;
+  --radius-md: 12px !important;
+  --radius-lg: 18px !important;
+  --radius-xl: 24px !important;
+  --radius-2xl: 30px !important;
+  --radius-3xl: 38px !important;
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(121, 216, 255, 0.10), transparent 28rem),
+    radial-gradient(circle at 92% 92%, rgba(97, 239, 196, 0.06), transparent 32rem),
+    #07090d !important;
+  color: var(--text) !important;
+  font-family: Inter, "SF Pro Display", "Segoe UI", system-ui, sans-serif !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(121, 216, 255, 0.24) transparent;
+}
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(121, 216, 255, 0.24);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+input,
+textarea,
+[role="textbox"] {
+  background: rgba(12, 16, 23, 0.88) !important;
+  border-color: rgba(173, 198, 221, 0.16) !important;
+  color: var(--text) !important;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+input:focus,
+textarea:focus,
+[role="textbox"]:focus {
+  border-color: rgba(121, 216, 255, 0.58) !important;
+  box-shadow: 0 0 0 3px rgba(121, 216, 255, 0.09) !important;
+  background: rgba(14, 19, 27, 0.96) !important;
+}
+
+button {
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+button:hover {
+  border-color: rgba(121, 216, 255, 0.28) !important;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+img {
+  image-rendering: auto;
+}
+
+::selection {
+  background: rgba(121, 216, 255, 0.28);
+  color: #fff;
+}
+
+#caliber-brand {
+  position: fixed;
+  z-index: 2147483000;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 12px 0 8px;
+  border: 1px solid rgba(173, 198, 221, 0.13);
+  border-radius: 999px;
+  background: rgba(7, 9, 13, 0.82);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px);
+  color: #edf5ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+#caliber-brand svg {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 0 18px rgba(121, 216, 255, 0.16);
+}
+
+#_nvs8adt {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(121, 216, 255, 0.08), transparent 16rem),
+    #07090d;
+}
+
+#_nvs8adt > img {
+  border-radius: 24px;
+  filter: drop-shadow(0 18px 44px rgba(121, 216, 255, 0.12));
+  animation: caliber-enter 500ms cubic-bezier(.2,.75,.2,1) both;
+}
+
+#_nvs8adt > div:last-of-type {
+  color: #aeb8c5 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+}
+
+@keyframes caliber-enter {
+  from { opacity: 0; transform: translateY(-18px) scale(.92); }
+  to { opacity: 1; transform: translateY(-30px) scale(1); }
+}
+
+@media (max-width: 700px) {
+  #caliber-brand {
+    left: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

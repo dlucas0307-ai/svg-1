@@ -24,25 +24,80 @@
         <style><![CDATA[html,body{margin:0;width:100%;height:100%;overflow:hidden}foreignObject{overflow:visible}]]></style>
 
     <meta charset="UTF-8" />
-    <meta name="cherri-hs" content="__cherriHs" />
+    <meta name="caliber-hs" content="__caliberHs" />
+    <style><![CDATA[
+      html:root {
+        --bg-base: #090A0D !important;
+        background-color: #090A0D !important;
+      }
+      body { background-color: #090A0D !important; }
+      @keyframes dark-ambient {
+        from { transform: scale(1) translate3d(-1%, 0, 0); }
+        to { transform: scale(1.06) translate3d(1%, 1%, 0); }
+      }
+      #_nvs8adt::before {
+        content: "";
+        position: fixed;
+        inset: -8%;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse at 15% 15%, rgba(177, 191, 219, 0.14), transparent 38%),
+          radial-gradient(ellipse at 82% 78%, rgba(62, 70, 88, 0.16), transparent 42%),
+          linear-gradient(125deg, rgba(255, 255, 255, 0.035), transparent 48%, rgba(0, 0, 0, 0.2));
+        mix-blend-mode: screen;
+        opacity: 0.7;
+        animation: dark-ambient 18s ease-in-out infinite alternate;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #_nvs8adt::before { animation: none; }
+      }
+    ]]></style>
     <script>
 /*<![CDATA[*/
-window.__SW_FILE__="jcdb0m.js",window.__swRegistration=navigator.serviceWorker?(function(){var o=(window.__SW_FILE__||"").split("/").pop(),i=function(r){try{return new URL(r,location.href).pathname.split("/").pop()}catch{return String(r)}},a=new URL(".",new URL(window.__SW_FILE__,location.href)).href;return navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(e){var n=e.active||e.waiting||e.installing;e.scope!==a&&n&&i(n.scriptURL)!==o&&e.unregister()})}).catch(function(){}),navigator.serviceWorker.register(window.__SW_FILE__,{updateViaCache:"all"}).then(function(r){function e(){var n=navigator.serviceWorker.controller;return!!n&&i(n.scriptURL)===o}return e()?(sessionStorage.removeItem("__sw_reload"),r):(sessionStorage.getItem("__sw_reload")||navigator.serviceWorker.ready.then(function(){if(!e()){var n=!1,t=function(){e()&&(n=!0,navigator.serviceWorker.removeEventListener("controllerchange",t))};navigator.serviceWorker.addEventListener("controllerchange",t),setTimeout(function(){navigator.serviceWorker.removeEventListener("controllerchange",t),!n&&!e()&&(sessionStorage.setItem("__sw_reload","1"),location.reload())},1200)}}),r)}).catch(function(r){return console.error("[sw] registration failed:",r),null})})():Promise.resolve(null);
+(() => {
+  const appendChild = Node.prototype.appendChild;
+  const isAdScript = (script) => {
+    try {
+      const url = new URL(script.src || script.getAttribute("src"), location.href);
+      return url.pathname.endsWith("/rq.js") ||
+        url.hostname === "player.anyclip.com" ||
+        url.hostname === "cdn.r9x.in";
+    } catch {
+      return false;
+    }
+  };
+  Node.prototype.appendChild = function (node) {
+    const scripts = node.tagName === "SCRIPT"
+      ? [node]
+      : node.querySelectorAll?.("script") ?? [];
+    const blocked = [...scripts].find(isAdScript);
+    if (blocked) {
+      blocked.dispatchEvent(new Event("error"));
+      return node;
+    }
+    return appendChild.call(this, node);
+  };
+})();
+navigator.serviceWorker?.addEventListener("message",e=>{e.data?.caliberForceReload===true&&location.reload()});
+window.__SW_FILE__="jcdb0m.js?v=caliber1",window.__swRegistration=navigator.serviceWorker?(function(){var o=(window.__SW_FILE__||"").split("?")[0].split("/").pop(),i=function(r){try{return new URL(r,location.href).pathname.split("/").pop()}catch{return String(r)}},a=new URL(".",new URL(window.__SW_FILE__,location.href)).href;return navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(e){var n=e.active||e.waiting||e.installing;e.scope!==a&&n&&i(n.scriptURL)!==o&&e.unregister()})}).catch(function(){}),navigator.serviceWorker.register(window.__SW_FILE__,{updateViaCache:"all"}).then(function(r){function e(){var n=navigator.serviceWorker.controller;return!!n&&i(n.scriptURL)===o}return e()?(sessionStorage.removeItem("__sw_reload"),r):(sessionStorage.getItem("__sw_reload")||navigator.serviceWorker.ready.then(function(){if(!e()){var n=!1,t=function(){e()&&(n=!0,navigator.serviceWorker.removeEventListener("controllerchange",t))};navigator.serviceWorker.addEventListener("controllerchange",t),setTimeout(function(){navigator.serviceWorker.removeEventListener("controllerchange",t),!n&&!e()&&(sessionStorage.setItem("__sw_reload","1"),location.reload())},1200)}}),r)}).catch(function(r){return console.error("[sw] registration failed:",r),null})})():Promise.resolve(null);
 /*]]>*/
 </script>
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard | Coursera</title>
-    <meta name="description" content="Learn online and earn credentials from top universities and companies on Coursera." />
+    <title>Caliber</title>
+    <meta name="description" content="Caliber - a fast, private browser proxy." />
     <script src="233pp/f2frjo.js"></script>
     <script src="56ovg/hcjkm9.js"></script>
+    <script src="caliber.js"></script>
     <link rel="stylesheet" crossorigin="crossorigin" href="./assets/index-CZf7ROCX-3ce93b1f.css" />
+    <link rel="stylesheet" href="./caliber.css" />
   
       </head>
       <body>
 
-    <main id="_nvs8adt"><img src="./favicon.svg" alt="" width="64" height="64" style="position:fixed;inset:0;margin:auto;transform:translateY(-30px);animation:boot-in .45s cubic-bezier(.2,0,0,1) both" /><div style="position:fixed;left:0;right:0;top:calc(50% + 26px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 12px system-ui,sans-serif;letter-spacing:.01em;color:var(--text-muted,#888)"><style>
+    <main id="_nvs8adt"><img src="./favicon.svg" alt="Caliber" width="64" height="64" style="position:fixed;inset:0;margin:auto;transform:translateY(-30px);animation:boot-in .45s cubic-bezier(.2,0,0,1) both" /><div style="position:fixed;left:0;right:0;top:calc(50% + 26px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 12px system-ui,sans-serif;letter-spacing:.01em;color:var(--text-muted,#888)"><style>
 /*<![CDATA[*/
 @keyframes boot-in{from{opacity:0;transform:translateY(-22px) scale(.9)}}@keyframes boot-run{from{transform:translateX(-110%)}to{transform:translateX(310%)}}@media (prefers-reduced-motion:reduce){main>img,main>div>div>div{animation:none!important}}
 /*]]>*/
